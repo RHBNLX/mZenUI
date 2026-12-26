@@ -6,7 +6,6 @@
     "js": "index.js",
     "css": "style.css",
     "author": "Custom",
-    "version": "1.0.0",
-    "homePage": "https://github.com/example/mobile-zen-ui",
+    "version": "1.1.0",
     "auto_update": false
 }

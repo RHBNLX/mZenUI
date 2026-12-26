@@ -55,11 +55,62 @@ const DEFAULT_SETTINGS = {
 let settings = { ...DEFAULT_SETTINGS };
 let zenMode = false;
 
-function loadSettings() {
-    if (!extension_settings[EXT_KEY]) {
-        extension_settings[EXT_KEY] = structuredClone(DEFAULT_SETTINGS);
+function normalizeSettings(source) {
+    const normalized = { ...DEFAULT_SETTINGS };
+    if (!source || typeof source !== "object" || Array.isArray(source)) {
+        return normalized;
     }
-    settings = Object.assign({}, DEFAULT_SETTINGS, extension_settings[EXT_KEY]);
+
+    for (const [key, fallback] of Object.entries(DEFAULT_SETTINGS)) {
+        const value = source[key];
+        if (typeof value !== typeof fallback) continue;
+        if (typeof value === "number" && !Number.isFinite(value)) continue;
+        normalized[key] = value;
+    }
+
+    // Keep values that become CSS selectors or data attributes within supported options.
+    const choices = {
+        theme: THEMES.map((theme) => theme.id),
+        bgMode: ["solid", "wallpaper", "st"],
+        mesStyle: ["bubbles", "cards", "flat", "compact"],
+        userAlign: ["right", "left"],
+        composerStyle: ["floating", "docked", "compact"],
+        topbarMode: ["slim", "pill", "autohide", "hidden"],
+        avatars: ["char", "both", "none"],
+        avatarShape: ["circle", "rounded", "square"],
+        actionsMode: ["tap", "compact", "always", "hidden"],
+        swipesMode: ["pill", "classic", "hidden"],
+        reasoningMode: ["pill", "card", "hidden"],
+        qrMode: ["scroll", "show", "hidden"],
+        fontFamily: ["system", "serif", "mono", "default"],
+    };
+    for (const [key, allowed] of Object.entries(choices)) {
+        if (!allowed.includes(normalized[key])) normalized[key] = DEFAULT_SETTINGS[key];
+    }
+
+    const ranges = {
+        breakpoint: [480, 1600],
+        bgDim: [0, 95],
+        bgBlur: [0, 24],
+        avatarSize: [24, 56],
+        fontSize: [12, 20],
+        lineHeight: [1.25, 1.95],
+        mesGap: [2, 28],
+        chatPad: [4, 24],
+        radius: [0, 28],
+    };
+    for (const [key, [min, max]] of Object.entries(ranges)) {
+        normalized[key] = Math.min(max, Math.max(min, Number(normalized[key])));
+    }
+
+    if (!/^#[0-9a-fA-F]{6}$/.test(normalized.customAccent)) {
+        normalized.customAccent = DEFAULT_SETTINGS.customAccent;
+    }
+    return normalized;
+}
+
+function loadSettings() {
+    settings = normalizeSettings(extension_settings[EXT_KEY]);
     extension_settings[EXT_KEY] = settings;
 }
 
@@ -339,7 +390,10 @@ function bindSettingsEvents() {
         if (!file) return;
         try {
             const parsed = JSON.parse(await file.text());
-            settings = Object.assign({}, DEFAULT_SETTINGS, parsed);
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+                throw new Error("Configuration must be a JSON object");
+            }
+            settings = normalizeSettings(parsed);
             persistSettings();
             syncControls();
             applyState();
@@ -537,9 +591,16 @@ function addExtensionsMenuEntry() {
     item.className = "list-group-item flex-container flexGap5 interactable";
     item.tabIndex = 0;
     item.innerHTML = '<i class="fa-solid fa-mobile-screen-button"></i><span>Mobile Zen Panel</span>';
-    item.addEventListener("click", () => {
+    const openPanel = () => {
         menu.style.display = "none";
         openQuickSheet();
+    };
+    item.addEventListener("click", openPanel);
+    item.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openPanel();
+        }
     });
     menu.appendChild(item);
 }
