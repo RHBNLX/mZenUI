@@ -1,0 +1,312 @@
+<div id="mzu_settings" class="mzu-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>Mobile Zen UI</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+
+        <div class="inline-drawer-content mzu-panel">
+            <!-- Master Controls -->
+            <div class="mzu-master-card">
+                <label class="mzu-switch-row">
+                    <span>
+                        <strong>Enable Overhaul</strong>
+                        <small>Active automatically under breakpoint</small>
+                    </span>
+                    <input type="checkbox" id="mzu_enabled" />
+                </label>
+
+                <label class="mzu-switch-row">
+                    <span>
+                        <strong>Force Mobile Mode</strong>
+                        <small>Preview or keep on desktop &amp; tablets</small>
+                    </span>
+                    <input type="checkbox" id="mzu_force_mobile" />
+                </label>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_breakpoint">Mobile Breakpoint (px)</label>
+                    <input type="number" id="mzu_breakpoint" min="480" max="1600" step="10" class="text_pole" />
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="mzu-tabs" role="tablist">
+                <button type="button" class="mzu-tab is-active" data-mzu-tab="theme">Theme</button>
+                <button type="button" class="mzu-tab" data-mzu-tab="layout">Layout</button>
+                <button type="button" class="mzu-tab" data-mzu-tab="components">Parts</button>
+                <button type="button" class="mzu-tab" data-mzu-tab="type">Type</button>
+            </div>
+
+            <!-- Theme Tab -->
+            <div class="mzu-tab-page is-active" data-mzu-page="theme">
+                <div class="mzu-section-label">Color Theme</div>
+                <div id="mzu_theme_grid" class="mzu-theme-grid"></div>
+
+                <div class="mzu-divider"></div>
+
+                <label class="mzu-switch-row">
+                    <span>Custom Accent Override</span>
+                    <input type="checkbox" id="mzu_use_custom_accent" />
+                </label>
+                <div class="mzu-inline-field">
+                    <label for="mzu_custom_accent">Accent Color</label>
+                    <div class="mzu-color-wrap">
+                        <input type="color" id="mzu_custom_accent" />
+                        <button type="button" id="mzu_reset_accent" class="menu_button">Reset</button>
+                    </div>
+                </div>
+
+                <div class="mzu-divider"></div>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_bg_mode">Background Mode</label>
+                    <select id="mzu_bg_mode" class="text_pole">
+                        <option value="solid">Theme Solid (Cleanest)</option>
+                        <option value="wallpaper">ST Wallpaper (Tinted)</option>
+                        <option value="st">ST Default Wallpaper</option>
+                    </select>
+                </div>
+
+                <div class="mzu-slider-row">
+                    <div class="mzu-slider-head">
+                        <label for="mzu_bg_dim">Wallpaper Dim</label>
+                        <span data-mzu-val="mzu_bg_dim"></span>
+                    </div>
+                    <input type="range" id="mzu_bg_dim" min="0" max="95" step="5" />
+                </div>
+
+                <div class="mzu-slider-row">
+                    <div class="mzu-slider-head">
+                        <label for="mzu_bg_blur">Wallpaper Blur</label>
+                        <span data-mzu-val="mzu_bg_blur"></span>
+                    </div>
+                    <input type="range" id="mzu_bg_blur" min="0" max="24" step="1" />
+                </div>
+            </div>
+
+            <!-- Layout Tab -->
+            <div class="mzu-tab-page" data-mzu-page="layout">
+                <div class="mzu-inline-field">
+                    <label for="mzu_mes_style">Message Style</label>
+                    <select id="mzu_mes_style" class="text_pole">
+                        <option value="bubbles">Bubbles (User Right/Left)</option>
+                        <option value="cards">Minimal Cards</option>
+                        <option value="flat">Flat Editorial</option>
+                        <option value="compact">Compact Thread</option>
+                    </select>
+                </div>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_user_align">User Message Alignment</label>
+                    <select id="mzu_user_align" class="text_pole">
+                        <option value="right">Right (Chat App)</option>
+                        <option value="left">Left (Story Feed)</option>
+                    </select>
+                </div>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_composer_style">Input Bar Style</label>
+                    <select id="mzu_composer_style" class="text_pole">
+                        <option value="floating">Floating Pill</option>
+                        <option value="docked">Docked Minimal</option>
+                        <option value="compact">Compact Single-Row</option>
+                    </select>
+                </div>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_topbar_mode">Top Bar Mode</label>
+                    <select id="mzu_topbar_mode" class="text_pole">
+                        <option value="slim">Slim Translucent</option>
+                        <option value="pill">Floating Pill</option>
+                        <option value="autohide">Auto-Dim (Tap to Wake)</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+                </div>
+
+                <div class="mzu-divider"></div>
+
+                <label class="mzu-switch-row">
+                    <span>
+                        Bottom Quick Dock
+                        <small>One-tap Chats, Settings, Persona, Themes &amp; Zen</small>
+                    </span>
+                    <input type="checkbox" id="mzu_bottom_dock" />
+                </label>
+
+                <label class="mzu-switch-row">
+                    <span>
+                        Full-Screen Mobile Drawers
+                        <small>Clean rounded sheet styling for ST panels</small>
+                    </span>
+                    <input type="checkbox" id="mzu_sheet_drawers" />
+                </label>
+
+                <label class="mzu-switch-row">
+                    <span>
+                        Corner Zen Toggle
+                        <small>Tiny dot button to hide/show chrome while reading</small>
+                    </span>
+                    <input type="checkbox" id="mzu_zen_fab" />
+                </label>
+            </div>
+
+            <!-- Components Tab -->
+            <div class="mzu-tab-page" data-mzu-page="components">
+                <div class="mzu-inline-field">
+                    <label for="mzu_avatars">Avatars</label>
+                    <select id="mzu_avatars" class="text_pole">
+                        <option value="char">Character Only</option>
+                        <option value="both">Show Both</option>
+                        <option value="none">Hide All</option>
+                    </select>
+                </div>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_avatar_shape">Avatar Shape</label>
+                    <select id="mzu_avatar_shape" class="text_pole">
+                        <option value="circle">Circle</option>
+                        <option value="rounded">Rounded Square</option>
+                        <option value="square">Square</option>
+                    </select>
+                </div>
+
+                <div class="mzu-slider-row">
+                    <div class="mzu-slider-head">
+                        <label for="mzu_avatar_size">Avatar Size</label>
+                        <span data-mzu-val="mzu_avatar_size"></span>
+                    </div>
+                    <input type="range" id="mzu_avatar_size" min="24" max="56" step="2" />
+                </div>
+
+                <div class="mzu-divider"></div>
+
+                <label class="mzu-switch-row">
+                    <span>Show Sender Names</span>
+                    <input type="checkbox" id="mzu_show_names" />
+                </label>
+
+                <label class="mzu-switch-row">
+                    <span>Show Timestamps</span>
+                    <input type="checkbox" id="mzu_show_timestamps" />
+                </label>
+
+                <label class="mzu-switch-row">
+                    <span>Show Options Button</span>
+                    <input type="checkbox" id="mzu_show_options" />
+                </label>
+
+                <label class="mzu-switch-row">
+                    <span>Show Extensions Wand</span>
+                    <input type="checkbox" id="mzu_show_wand" />
+                </label>
+
+                <label class="mzu-switch-row">
+                    <span>Show Extra Send Buttons</span>
+                    <input type="checkbox" id="mzu_show_extra_send" />
+                </label>
+
+                <div class="mzu-divider"></div>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_actions_mode">Message Actions</label>
+                    <select id="mzu_actions_mode" class="text_pole">
+                        <option value="tap">Tap Message to Reveal</option>
+                        <option value="compact">Always Visible (Compact)</option>
+                        <option value="always">Always Visible</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+                </div>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_swipes_mode">Swipe Controls</label>
+                    <select id="mzu_swipes_mode" class="text_pole">
+                        <option value="pill">Subtle Bottom Pill</option>
+                        <option value="classic">Classic Side Arrows</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+                </div>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_reasoning_mode">Reasoning / Thinking</label>
+                    <select id="mzu_reasoning_mode" class="text_pole">
+                        <option value="pill">Minimal Pill</option>
+                        <option value="card">Muted Card</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+                </div>
+
+                <div class="mzu-inline-field">
+                    <label for="mzu_qr_mode">Quick Reply Bar</label>
+                    <select id="mzu_qr_mode" class="text_pole">
+                        <option value="scroll">Horizontal Scroll Strip</option>
+                        <option value="show">ST Default Wrap</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Type Tab -->
+            <div class="mzu-tab-page" data-mzu-page="type">
+                <div class="mzu-inline-field">
+                    <label for="mzu_font_family">Font Family</label>
+                    <select id="mzu_font_family" class="text_pole">
+                        <option value="system">System Sans</option>
+                        <option value="serif">Clean Serif (Reader)</option>
+                        <option value="mono">Modern Mono</option>
+                        <option value="default">ST Default</option>
+                    </select>
+                </div>
+
+                <div class="mzu-slider-row">
+                    <div class="mzu-slider-head">
+                        <label for="mzu_font_size">Font Size</label>
+                        <span data-mzu-val="mzu_font_size"></span>
+                    </div>
+                    <input type="range" id="mzu_font_size" min="12" max="20" step="0.5" />
+                </div>
+
+                <div class="mzu-slider-row">
+                    <div class="mzu-slider-head">
+                        <label for="mzu_line_height">Line Height</label>
+                        <span data-mzu-val="mzu_line_height"></span>
+                    </div>
+                    <input type="range" id="mzu_line_height" min="1.25" max="1.95" step="0.05" />
+                </div>
+
+                <div class="mzu-slider-row">
+                    <div class="mzu-slider-head">
+                        <label for="mzu_mes_gap">Message Spacing</label>
+                        <span data-mzu-val="mzu_mes_gap"></span>
+                    </div>
+                    <input type="range" id="mzu_mes_gap" min="2" max="28" step="1" />
+                </div>
+
+                <div class="mzu-slider-row">
+                    <div class="mzu-slider-head">
+                        <label for="mzu_chat_pad">Horizontal Padding</label>
+                        <span data-mzu-val="mzu_chat_pad"></span>
+                    </div>
+                    <input type="range" id="mzu_chat_pad" min="4" max="24" step="1" />
+                </div>
+
+                <div class="mzu-slider-row">
+                    <div class="mzu-slider-head">
+                        <label for="mzu_radius">Corner Radius</label>
+                        <span data-mzu-val="mzu_radius"></span>
+                    </div>
+                    <input type="range" id="mzu_radius" min="0" max="28" step="1" />
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="mzu-footer-actions">
+                <button type="button" id="mzu_open_quick" class="menu_button">Quick Panel</button>
+                <button type="button" id="mzu_export" class="menu_button">Export</button>
+                <button type="button" id="mzu_import" class="menu_button">Import</button>
+                <button type="button" id="mzu_reset" class="menu_button">Reset</button>
+                <input type="file" id="mzu_import_file" accept=".json,application/json" hidden />
+            </div>
+        </div>
+    </div>
+</div>

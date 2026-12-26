@@ -1,0 +1,1381 @@
+/* ==========================================================================
+   Mobile Zen UI — Settings Drawer Styling (Always active)
+   ========================================================================== */
+
+.mzu-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 6px;
+}
+
+.mzu-master-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(128, 128, 128, 0.08);
+    border: 1px solid rgba(128, 128, 128, 0.16);
+}
+
+.mzu-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: rgba(128, 128, 128, 0.1);
+}
+
+.mzu-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    opacity: 0.72;
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 7px 4px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.mzu-tab.is-active {
+    background: rgba(255, 255, 255, 0.14);
+    opacity: 1;
+    font-weight: 600;
+}
+
+.mzu-tab-page {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 2px;
+}
+
+.mzu-tab-page.is-active {
+    display: flex;
+}
+
+.mzu-section-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.65;
+}
+
+.mzu-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.mzu-theme-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.mzu-theme-swatch:active {
+    transform: scale(0.97);
+}
+
+.mzu-theme-swatch.is-active {
+    border-color: var(--mzu-accent, #60a5fa);
+    box-shadow: 0 0 0 1px var(--mzu-accent, #60a5fa);
+}
+
+.mzu-swatch-preview {
+    width: 100%;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 4px;
+    border: 1px solid rgba(128, 128, 128, 0.22);
+    overflow: hidden;
+}
+
+.mzu-swatch-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+}
+
+.mzu-swatch-name {
+    font-size: 0.74rem;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.mzu-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 2px 0;
+}
+
+.mzu-switch-row > span {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.mzu-switch-row small {
+    font-size: 0.74rem;
+    opacity: 0.6;
+}
+
+.mzu-switch-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--mzu-accent, #60a5fa);
+}
+
+.mzu-inline-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.88rem;
+}
+
+.mzu-inline-field > label {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.mzu-inline-field .text_pole {
+    width: 56%;
+    max-width: 210px;
+    margin: 0;
+    padding: 5px 8px;
+    font-size: 0.85rem;
+}
+
+.mzu-inline-field input[type="number"].text_pole {
+    width: 86px;
+    text-align: right;
+}
+
+.mzu-color-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mzu-color-wrap input[type="color"] {
+    width: 40px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.mzu-slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.mzu-slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+.mzu-slider-head span {
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+}
+
+.mzu-slider-row input[type="range"] {
+    width: 100%;
+    margin: 0;
+    accent-color: var(--mzu-accent, #60a5fa);
+}
+
+.mzu-divider {
+    height: 1px;
+    background: rgba(128, 128, 128, 0.16);
+    margin: 2px 0;
+}
+
+.mzu-footer-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(128, 128, 128, 0.16);
+}
+
+.mzu-footer-actions .menu_button {
+    margin: 0;
+    padding: 6px 4px;
+    font-size: 0.8rem;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Theme Palettes (Scoped under body.mzu-active)
+   ========================================================================== */
+
+body.mzu-active {
+    --mzu-font-size: 15px;
+    --mzu-line-height: 1.55;
+    --mzu-mes-gap: 10px;
+    --mzu-chat-pad: 12px;
+    --mzu-radius: 16px;
+    --mzu-avatar-size: 36px;
+    --mzu-bg-dim: 0.65;
+    --mzu-bg-blur: 6px;
+    --mzu-topbar-h: 44px;
+    --mzu-dock-h: 0px;
+    --mzu-font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mzu-font-serif: "Iowan Old Style", "Charter", Georgia, Cambria, "Times New Roman", serif;
+    --mzu-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+    /* Default fallback derives from ST theme */
+    --mzu-bg: var(--SmartThemeBlurTintColor, #111214);
+    --mzu-surface: var(--SmartThemeChatTintColor, #1a1b1e);
+    --mzu-surface-2: rgba(128, 128, 128, 0.14);
+    --mzu-surface-user: rgba(128, 128, 128, 0.22);
+    --mzu-text: var(--SmartThemeBodyColor, #ececef);
+    --mzu-text-muted: rgba(180, 180, 190, 0.72);
+    --mzu-accent: var(--SmartThemeQuoteColor, #60a5fa);
+    --mzu-accent-text: #0b1220;
+    --mzu-accent-soft: rgba(96, 165, 250, 0.16);
+    --mzu-border: var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.08));
+    --mzu-quote: var(--SmartThemeQuoteColor, #93c5fd);
+    --mzu-em: var(--SmartThemeEmColor, #9ca3af);
+    --mzu-topbar-bg: rgba(18, 18, 22, 0.82);
+    --mzu-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+body.mzu-active[data-mzu-theme="obsidian"] {
+    --mzu-bg: #000000;
+    --mzu-surface: #0e0e11;
+    --mzu-surface-2: #18181c;
+    --mzu-surface-user: #142033;
+    --mzu-text: #f2f2f5;
+    --mzu-text-muted: #8a8a96;
+    --mzu-accent: #60a5fa;
+    --mzu-accent-text: #061224;
+    --mzu-accent-soft: rgba(96, 165, 250, 0.16);
+    --mzu-border: rgba(255, 255, 255, 0.08);
+    --mzu-quote: #93c5fd;
+    --mzu-em: #9da4b3;
+    --mzu-topbar-bg: rgba(0, 0, 0, 0.84);
+    --mzu-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+body.mzu-active[data-mzu-theme="graphite"] {
+    --mzu-bg: #121214;
+    --mzu-surface: #1a1a1f;
+    --mzu-surface-2: #24242a;
+    --mzu-surface-user: #27272e;
+    --mzu-text: #ececef;
+    --mzu-text-muted: #8f8f9b;
+    --mzu-accent: #d4d4d8;
+    --mzu-accent-text: #121214;
+    --mzu-accent-soft: rgba(212, 212, 216, 0.14);
+    --mzu-border: rgba(255, 255, 255, 0.07);
+    --mzu-quote: #f4f4f5;
+    --mzu-em: #a1a1aa;
+    --mzu-topbar-bg: rgba(18, 18, 20, 0.86);
+    --mzu-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+body.mzu-active[data-mzu-theme="paper"] {
+    --mzu-bg: #f6f2ea;
+    --mzu-surface: #fdfbf7;
+    --mzu-surface-2: #ebe4d8;
+    --mzu-surface-user: #efe3d4;
+    --mzu-text: #26211e;
+    --mzu-text-muted: #786f67;
+    --mzu-accent: #b4533c;
+    --mzu-accent-text: #ffffff;
+    --mzu-accent-soft: rgba(180, 83, 60, 0.12);
+    --mzu-border: rgba(38, 33, 30, 0.1);
+    --mzu-quote: #9c3f2a;
+    --mzu-em: #6b6057;
+    --mzu-topbar-bg: rgba(246, 242, 234, 0.88);
+    --mzu-shadow: 0 2px 8px rgba(38, 33, 30, 0.06);
+}
+
+body.mzu-active[data-mzu-theme="snow"] {
+    --mzu-bg: #f4f5f7;
+    --mzu-surface: #ffffff;
+    --mzu-surface-2: #e9ebf0;
+    --mzu-surface-user: #edf0ff;
+    --mzu-text: #18181b;
+    --mzu-text-muted: #6b7280;
+    --mzu-accent: #4f46e5;
+    --mzu-accent-text: #ffffff;
+    --mzu-accent-soft: rgba(79, 70, 229, 0.11);
+    --mzu-border: rgba(24, 24, 27, 0.08);
+    --mzu-quote: #4338ca;
+    --mzu-em: #52525b;
+    --mzu-topbar-bg: rgba(244, 245, 247, 0.88);
+    --mzu-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
+}
+
+body.mzu-active[data-mzu-theme="sage"] {
+    --mzu-bg: #101513;
+    --mzu-surface: #171f1b;
+    --mzu-surface-2: #202b25;
+    --mzu-surface-user: #1a2d24;
+    --mzu-text: #e6ede9;
+    --mzu-text-muted: #86998f;
+    --mzu-accent: #76c7a0;
+    --mzu-accent-text: #0d1712;
+    --mzu-accent-soft: rgba(118, 199, 160, 0.15);
+    --mzu-border: rgba(230, 237, 233, 0.08);
+    --mzu-quote: #8fd9b5;
+    --mzu-em: #93a99d;
+    --mzu-topbar-bg: rgba(16, 21, 19, 0.86);
+    --mzu-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+body.mzu-active[data-mzu-theme="indigo"] {
+    --mzu-bg: #0d101b;
+    --mzu-surface: #141928;
+    --mzu-surface-2: #1d2438;
+    --mzu-surface-user: #1f2442;
+    --mzu-text: #e6eaf6;
+    --mzu-text-muted: #8792b2;
+    --mzu-accent: #818cf8;
+    --mzu-accent-text: #0c1021;
+    --mzu-accent-soft: rgba(129, 140, 248, 0.16);
+    --mzu-border: rgba(230, 234, 246, 0.08);
+    --mzu-quote: #a5b4fc;
+    --mzu-em: #98a3c4;
+    --mzu-topbar-bg: rgba(13, 16, 27, 0.86);
+    --mzu-shadow: 0 2px 12px rgba(0, 0, 0, 0.34);
+}
+
+body.mzu-active[data-mzu-theme="sepia"] {
+    --mzu-bg: #efe5cf;
+    --mzu-surface: #f7efe0;
+    --mzu-surface-2: #e4d6bb;
+    --mzu-surface-user: #e7d9bf;
+    --mzu-text: #382b1e;
+    --mzu-text-muted: #76624b;
+    --mzu-accent: #8c5a2b;
+    --mzu-accent-text: #fffaf0;
+    --mzu-accent-soft: rgba(140, 90, 43, 0.13);
+    --mzu-border: rgba(56, 43, 30, 0.11);
+    --mzu-quote: #7a481e;
+    --mzu-em: #65523d;
+    --mzu-topbar-bg: rgba(239, 229, 207, 0.9);
+    --mzu-shadow: 0 2px 8px rgba(56, 43, 30, 0.07);
+}
+
+body.mzu-active[data-mzu-theme="rose"] {
+    --mzu-bg: #161115;
+    --mzu-surface: #20181f;
+    --mzu-surface-2: #2b2029;
+    --mzu-surface-user: #31202c;
+    --mzu-text: #f2e9ee;
+    --mzu-text-muted: #9f8996;
+    --mzu-accent: #e49eb0;
+    --mzu-accent-text: #1a0f16;
+    --mzu-accent-soft: rgba(228, 158, 176, 0.16);
+    --mzu-border: rgba(242, 233, 238, 0.08);
+    --mzu-quote: #f0b6c5;
+    --mzu-em: #b29aa8;
+    --mzu-topbar-bg: rgba(22, 17, 21, 0.86);
+    --mzu-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Push active palette into SillyTavern native variables (except st-default) */
+body.mzu-active:not([data-mzu-theme="st-default"]) {
+    --SmartThemeBodyColor: var(--mzu-text);
+    --SmartThemeEmColor: var(--mzu-em);
+    --SmartThemeUnderlineColor: var(--mzu-accent);
+    --SmartThemeQuoteColor: var(--mzu-quote);
+    --SmartThemeFastUIBGColor: var(--mzu-surface);
+    --SmartThemeBlurTintColor: var(--mzu-bg);
+    --SmartThemeChatTintColor: transparent;
+    --SmartThemeBorderColor: var(--mzu-border);
+    --SmartThemeShadowColor: rgba(0, 0, 0, 0.3);
+    background-color: var(--mzu-bg) !important;
+    color: var(--mzu-text) !important;
+}
+
+/* Dock offset variable */
+body.mzu-active[data-mzu-dock="true"]:not(.mzu-kb-open):not(.mzu-zen) {
+    --mzu-dock-h: 52px;
+}
+
+/* Fonts */
+body.mzu-active[data-mzu-font="system"] #chat,
+body.mzu-active[data-mzu-font="system"] #send_textarea {
+    font-family: var(--mzu-font-sans) !important;
+}
+
+body.mzu-active[data-mzu-font="serif"] #chat,
+body.mzu-active[data-mzu-font="serif"] #send_textarea {
+    font-family: var(--mzu-font-serif) !important;
+}
+
+body.mzu-active[data-mzu-font="mono"] #chat,
+body.mzu-active[data-mzu-font="mono"] #send_textarea {
+    font-family: var(--mzu-font-mono) !important;
+}
+
+/* ==========================================================================
+   Background Handling
+   ========================================================================== */
+
+body.mzu-active[data-mzu-bg="solid"] #bg1,
+body.mzu-active[data-mzu-bg="solid"] #bg_custom {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+body.mzu-active[data-mzu-bg="wallpaper"] #bg1,
+body.mzu-active[data-mzu-bg="wallpaper"] #bg_custom {
+    filter: blur(var(--mzu-bg-blur)) !important;
+    transform: scale(1.04);
+}
+
+body.mzu-active[data-mzu-bg="wallpaper"] #sheld::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: var(--mzu-bg);
+    opacity: var(--mzu-bg-dim);
+    pointer-events: none;
+    z-index: 0;
+}
+
+body.mzu-active[data-mzu-bg="wallpaper"] #chat,
+body.mzu-active[data-mzu-bg="wallpaper"] #form_sheld {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   Viewport & Main Shell
+   ========================================================================== */
+
+body.mzu-active {
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.mzu-active #sheld {
+    width: 100% !important;
+    max-width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 auto !important;
+    top: 0 !important;
+    height: var(--mzu-vh, 100dvh) !important;
+    max-height: var(--mzu-vh, 100dvh) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-top: calc(var(--mzu-topbar-h) + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: calc(var(--mzu-dock-h) + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+body.mzu-active[data-mzu-topbar="pill"] #sheld {
+    padding-top: calc(56px + env(safe-area-inset-top, 0px)) !important;
+}
+
+body.mzu-active[data-mzu-topbar="hidden"] #sheld,
+body.mzu-active.mzu-zen #sheld {
+    padding-top: env(safe-area-inset-top, 0px) !important;
+}
+
+/* ==========================================================================
+   Top Bar (Never apply transform/backdrop-filter on #top-settings-holder so
+   position:fixed drawers are never trapped inside a 44px containing block!)
+   ========================================================================== */
+
+body.mzu-active #top-bar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: calc(var(--mzu-topbar-h) + env(safe-area-inset-top, 0px)) !important;
+    background: var(--mzu-topbar-bg) !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+    border-bottom: 1px solid var(--mzu-border) !important;
+    box-shadow: none !important;
+    z-index: 2999 !important;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+body.mzu-active #top-settings-holder {
+    position: fixed !important;
+    top: env(safe-area-inset-top, 0px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: var(--mzu-topbar-h) !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    filter: none !important;
+    z-index: 3000 !important;
+}
+
+body.mzu-active #top-settings-holder > .drawer {
+    flex: 1 1 0;
+    min-width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.mzu-active #top-settings-holder .drawer-toggle {
+    width: 100%;
+    height: 38px;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 10px;
+}
+
+body.mzu-active #top-settings-holder .drawer-icon {
+    font-size: 16px !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    color: var(--mzu-text-muted) !important;
+    opacity: 0.9 !important;
+    text-shadow: none !important;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+body.mzu-active #top-settings-holder .drawer-icon.openIcon {
+    color: var(--mzu-accent) !important;
+    opacity: 1 !important;
+}
+
+/* Floating Pill Top Bar */
+body.mzu-active[data-mzu-topbar="pill"] #top-bar {
+    top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+    left: 10px !important;
+    right: 10px !important;
+    height: 42px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--mzu-border) !important;
+    box-shadow: var(--mzu-shadow) !important;
+}
+
+body.mzu-active[data-mzu-topbar="pill"] #top-settings-holder {
+    top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+    left: 14px !important;
+    right: 14px !important;
+    width: auto !important;
+    height: 42px !important;
+    padding: 0 4px !important;
+}
+
+/* Auto-Dim Top Bar */
+body.mzu-active[data-mzu-topbar="autohide"] #top-bar,
+body.mzu-active[data-mzu-topbar="autohide"] #top-settings-holder > .drawer > .drawer-toggle {
+    opacity: 0.18;
+    transition: opacity 0.2s ease;
+}
+
+body.mzu-active[data-mzu-topbar="autohide"] #top-settings-holder:focus-within > .drawer > .drawer-toggle,
+body.mzu-active[data-mzu-topbar="autohide"] #top-settings-holder:active > .drawer > .drawer-toggle,
+body.mzu-active[data-mzu-topbar="autohide"] #top-settings-holder:has(.drawer-content.openDrawer) > .drawer > .drawer-toggle {
+    opacity: 1;
+}
+
+/* Hidden Top Bar & Zen Mode (Keep #top-settings-holder alive for drawers!) */
+body.mzu-active[data-mzu-topbar="hidden"] #top-bar,
+body.mzu-active.mzu-zen #top-bar {
+    display: none !important;
+}
+
+body.mzu-active[data-mzu-topbar="hidden"] #top-settings-holder,
+body.mzu-active.mzu-zen #top-settings-holder {
+    pointer-events: none !important;
+    height: 0 !important;
+    padding: 0 !important;
+}
+
+body.mzu-active[data-mzu-topbar="hidden"] #top-settings-holder > .drawer > .drawer-toggle,
+body.mzu-active.mzu-zen #top-settings-holder > .drawer > .drawer-toggle {
+    display: none !important;
+}
+
+body.mzu-active[data-mzu-topbar="hidden"] #top-settings-holder .drawer-content.openDrawer,
+body.mzu-active.mzu-zen #top-settings-holder .drawer-content.openDrawer {
+    pointer-events: auto !important;
+}
+
+/* ==========================================================================
+   Full-Screen Mobile Drawer Sheets
+   ========================================================================== */
+
+body.mzu-active[data-mzu-sheets="true"] .drawer-content.openDrawer,
+body.mzu-active[data-mzu-sheets="true"] #right-nav-panel.openDrawer,
+body.mzu-active[data-mzu-sheets="true"] #left-nav-panel.openDrawer {
+    position: fixed !important;
+    top: calc(var(--mzu-topbar-h) + env(safe-area-inset-top, 0px)) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: calc(var(--mzu-vh, 100dvh) - var(--mzu-topbar-h) - env(safe-area-inset-top, 0px)) !important;
+    margin: 0 !important;
+    padding: 14px 14px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 20px 20px 0 0 !important;
+    border: 1px solid var(--mzu-border) !important;
+    border-bottom: none !important;
+    background: var(--mzu-surface) !important;
+    color: var(--mzu-text) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35) !important;
+    z-index: 3500 !important;
+}
+
+body.mzu-active[data-mzu-sheets="true"][data-mzu-topbar="hidden"] .drawer-content.openDrawer,
+body.mzu-active[data-mzu-sheets="true"].mzu-zen .drawer-content.openDrawer {
+    top: env(safe-area-inset-top, 0px) !important;
+    max-height: calc(var(--mzu-vh, 100dvh) - env(safe-area-inset-top, 0px)) !important;
+    border-radius: 0 !important;
+}
+
+body.mzu-active[data-mzu-sheets="true"] .drawer-content.openDrawer select,
+body.mzu-active[data-mzu-sheets="true"] .drawer-content.openDrawer .text_pole,
+body.mzu-active[data-mzu-sheets="true"] .drawer-content.openDrawer .menu_button {
+    border-radius: 10px !important;
+    border-color: var(--mzu-border) !important;
+}
+
+/* ==========================================================================
+   Chat Feed & Message Styles
+   ========================================================================== */
+
+body.mzu-active #chat {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 12px var(--mzu-chat-pad) 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--mzu-mes-gap) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+body.mzu-active #chat .mes {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    width: 100% !important;
+    background: var(--mzu-surface) !important;
+    border: 1px solid var(--mzu-border) !important;
+    border-radius: var(--mzu-radius) !important;
+    box-shadow: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body.mzu-active #chat .mes .mes_block {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body.mzu-active #chat .mes .ch_name {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-bottom: 4px !important;
+}
+
+body.mzu-active #chat .mes .name_text {
+    font-size: 0.85em !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    color: var(--mzu-text) !important;
+}
+
+body.mzu-active #chat .mes .timestamp {
+    font-size: 0.72em !important;
+    color: var(--mzu-text-muted) !important;
+    opacity: 0.85 !important;
+}
+
+body.mzu-active #chat .mes .mes_text {
+    font-size: var(--mzu-font-size) !important;
+    line-height: var(--mzu-line-height) !important;
+    color: var(--mzu-text) !important;
+    word-break: break-word !important;
+    padding: 0 !important;
+}
+
+body.mzu-active #chat .mes .mes_text p {
+    margin: 0 0 0.65em 0 !important;
+}
+
+body.mzu-active #chat .mes .mes_text p:last-child {
+    margin-bottom: 0 !important;
+}
+
+body.mzu-active #chat .mes .mes_text q,
+body.mzu-active #chat .mes .mes_text .quoted-text {
+    color: var(--mzu-quote) !important;
+}
+
+body.mzu-active #chat .mes .mes_text em,
+body.mzu-active #chat .mes .mes_text i {
+    color: var(--mzu-em) !important;
+}
+
+body.mzu-active #chat .mes .mes_text pre,
+body.mzu-active #chat .mes .mes_text code {
+    background: var(--mzu-surface-2) !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--mzu-border) !important;
+}
+
+/* Message Style: Bubbles */
+body.mzu-active[data-mzu-mes-style="bubbles"] #chat .mes {
+    width: auto !important;
+    max-width: 92% !important;
+    align-self: flex-start !important;
+    box-shadow: var(--mzu-shadow) !important;
+}
+
+body.mzu-active[data-mzu-mes-style="bubbles"] #chat .mes[is_user="true"] {
+    background: var(--mzu-surface-user) !important;
+    border-color: var(--mzu-accent-soft) !important;
+}
+
+body.mzu-active[data-mzu-mes-style="bubbles"][data-mzu-user-align="right"] #chat .mes[is_user="true"] {
+    align-self: flex-end !important;
+    flex-direction: row-reverse !important;
+    border-bottom-right-radius: 6px !important;
+}
+
+body.mzu-active[data-mzu-mes-style="bubbles"][data-mzu-user-align="right"] #chat .mes[is_user="true"] .ch_name {
+    justify-content: flex-end !important;
+}
+
+body.mzu-active[data-mzu-mes-style="bubbles"] #chat .mes[is_user="false"]:not([is_system="true"]) {
+    border-bottom-left-radius: 6px !important;
+}
+
+/* Message Style: Cards */
+body.mzu-active[data-mzu-mes-style="cards"] #chat .mes {
+    width: 100% !important;
+    box-shadow: var(--mzu-shadow) !important;
+}
+
+body.mzu-active[data-mzu-mes-style="cards"] #chat .mes[is_user="true"] {
+    background: var(--mzu-surface-user) !important;
+    border-left: 3px solid var(--mzu-accent) !important;
+}
+
+/* Message Style: Flat Editorial */
+body.mzu-active[data-mzu-mes-style="flat"] #chat .mes {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--mzu-border) !important;
+    border-radius: 0 !important;
+    padding: 12px 2px !important;
+}
+
+body.mzu-active[data-mzu-mes-style="flat"] #chat .mes[is_user="true"] {
+    padding-left: 10px !important;
+    border-left: 2px solid var(--mzu-accent) !important;
+}
+
+/* Message Style: Compact Thread */
+body.mzu-active[data-mzu-mes-style="compact"] #chat .mes {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    border-radius: calc(var(--mzu-radius) * 0.7) !important;
+}
+
+body.mzu-active[data-mzu-mes-style="compact"] #chat .mes[is_user="true"] {
+    background: var(--mzu-surface-user) !important;
+}
+
+/* System Messages */
+body.mzu-active #chat .mes[is_system="true"] {
+    align-self: center !important;
+    max-width: 100% !important;
+    background: var(--mzu-surface-2) !important;
+    opacity: 0.85 !important;
+    font-size: 0.9em !important;
+    border-style: dashed !important;
+}
+
+/* ==========================================================================
+   Avatars
+   ========================================================================== */
+
+body.mzu-active #chat .mesAvatarWrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+body.mzu-active #chat .mes .avatar {
+    width: var(--mzu-avatar-size) !important;
+    height: var(--mzu-avatar-size) !important;
+    min-width: var(--mzu-avatar-size) !important;
+    min-height: var(--mzu-avatar-size) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid var(--mzu-border) !important;
+    box-shadow: none !important;
+}
+
+body.mzu-active #chat .mes .avatar img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: inherit !important;
+}
+
+body.mzu-active[data-mzu-avatar-shape="circle"] #chat .mes .avatar {
+    border-radius: 999px !important;
+}
+
+body.mzu-active[data-mzu-avatar-shape="rounded"] #chat .mes .avatar {
+    border-radius: 10px !important;
+}
+
+body.mzu-active[data-mzu-avatar-shape="square"] #chat .mes .avatar {
+    border-radius: 2px !important;
+}
+
+body.mzu-active[data-mzu-avatars="none"] #chat .mes .mesAvatarWrapper,
+body.mzu-active[data-mzu-avatars="char"] #chat .mes[is_user="true"] .mesAvatarWrapper {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Component Visibility Toggles
+   ========================================================================== */
+
+body.mzu-active[data-mzu-names="false"] #chat .mes .name_text {
+    display: none !important;
+}
+
+body.mzu-active[data-mzu-timestamps="false"] #chat .mes .timestamp {
+    display: none !important;
+}
+
+/* Message Action Buttons */
+body.mzu-active[data-mzu-actions="tap"] #chat .mes .mes_buttons,
+body.mzu-active[data-mzu-actions="tap"] #chat .mes .extraMesButtons {
+    display: none !important;
+}
+
+body.mzu-active[data-mzu-actions="tap"] #chat .mes.mzu-mes-focused .mes_buttons {
+    display: flex !important;
+    margin-left: auto !important;
+    gap: 6px !important;
+    opacity: 0.9 !important;
+}
+
+body.mzu-active[data-mzu-actions="tap"] #chat .mes.mzu-mes-focused .extraMesButtons {
+    display: flex !important;
+}
+
+body.mzu-active[data-mzu-actions="tap"] #chat .mes.mzu-mes-focused {
+    border-color: var(--mzu-accent) !important;
+}
+
+body.mzu-active[data-mzu-actions="compact"] #chat .mes .mes_buttons {
+    margin-left: auto !important;
+    gap: 4px !important;
+    opacity: 0.5 !important;
+    transform: scale(0.9);
+    transform-origin: right center;
+}
+
+body.mzu-active[data-mzu-actions="hidden"] #chat .mes .mes_buttons,
+body.mzu-active[data-mzu-actions="hidden"] #chat .mes .extraMesButtons {
+    display: none !important;
+}
+
+/* Swipes */
+body.mzu-active[data-mzu-swipes="hidden"] #chat .swipe_left,
+body.mzu-active[data-mzu-swipes="hidden"] #chat .swipe_right,
+body.mzu-active[data-mzu-swipes="hidden"] #chat .swipes-counter {
+    display: none !important;
+}
+
+body.mzu-active[data-mzu-swipes="pill"] #chat .mes:last-of-type {
+    position: relative;
+}
+
+body.mzu-active[data-mzu-swipes="pill"] #chat .swipe_left,
+body.mzu-active[data-mzu-swipes="pill"] #chat .swipe_right {
+    bottom: 8px !important;
+    top: auto !important;
+    opacity: 0.72 !important;
+    background: var(--mzu-surface-2) !important;
+    border-radius: 999px !important;
+    width: 28px !important;
+    height: 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.mzu-active[data-mzu-swipes="pill"] #chat .swipes-counter {
+    font-size: 0.72rem !important;
+    color: var(--mzu-text-muted) !important;
+    opacity: 0.8 !important;
+}
+
+/* Reasoning / Thinking Block */
+body.mzu-active[data-mzu-reasoning="hidden"] #chat .mes_reasoning_details {
+    display: none !important;
+}
+
+body.mzu-active[data-mzu-reasoning="pill"] #chat .mes_reasoning_details {
+    margin: 0 0 8px 0 !important;
+    border: none !important;
+    background: transparent !important;
+}
+
+body.mzu-active[data-mzu-reasoning="pill"] #chat .mes_reasoning_header {
+    display: inline-flex !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    background: var(--mzu-surface-2) !important;
+    border: 1px solid var(--mzu-border) !important;
+    font-size: 0.76rem !important;
+    color: var(--mzu-text-muted) !important;
+}
+
+body.mzu-active[data-mzu-reasoning="pill"] #chat .mes_reasoning {
+    margin-top: 6px !important;
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+    background: var(--mzu-surface-2) !important;
+    font-size: 0.84em !important;
+    color: var(--mzu-text-muted) !important;
+}
+
+body.mzu-active[data-mzu-reasoning="card"] #chat .mes_reasoning_details {
+    margin: 0 0 8px 0 !important;
+    padding: 6px 10px !important;
+    border-radius: 10px !important;
+    background: var(--mzu-surface-2) !important;
+    border: 1px solid var(--mzu-border) !important;
+    font-size: 0.85em !important;
+}
+
+/* Quick Replies */
+body.mzu-active[data-mzu-qr="hidden"] #qr--bar {
+    display: none !important;
+}
+
+body.mzu-active[data-mzu-qr="scroll"] #qr--bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    gap: 6px !important;
+    padding: 4px 10px 6px !important;
+}
+
+body.mzu-active[data-mzu-qr="scroll"] #qr--bar::-webkit-scrollbar {
+    display: none;
+}
+
+body.mzu-active[data-mzu-qr="scroll"] #qr--bar .qr--button {
+    flex: 0 0 auto !important;
+    border-radius: 999px !important;
+    font-size: 0.78rem !important;
+    padding: 5px 12px !important;
+    background: var(--mzu-surface) !important;
+    border: 1px solid var(--mzu-border) !important;
+    color: var(--mzu-text) !important;
+}
+
+/* ==========================================================================
+   Bottom Composer Overhaul
+   ========================================================================== */
+
+body.mzu-active #form_sheld {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 6px 10px 8px !important;
+    background: transparent !important;
+}
+
+body.mzu-active #send_form {
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--mzu-surface) !important;
+    border: 1px solid var(--mzu-border) !important;
+    border-radius: 24px !important;
+    padding: 4px 6px !important;
+    box-shadow: var(--mzu-shadow) !important;
+    min-height: 46px !important;
+}
+
+body.mzu-active #nonQRFormItems {
+    display: flex !important;
+    align-items: flex-end !important;
+    width: 100% !important;
+    gap: 4px !important;
+}
+
+body.mzu-active #send_textarea {
+    flex: 1 1 auto !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--mzu-text) !important;
+    font-size: 16px !important; /* Prevents iOS auto-zoom */
+    line-height: 1.4 !important;
+    padding: 8px 6px !important;
+    min-height: 36px !important;
+    max-height: 140px !important;
+    resize: none !important;
+}
+
+body.mzu-active #send_textarea::placeholder {
+    color: var(--mzu-text-muted) !important;
+    opacity: 0.7 !important;
+}
+
+body.mzu-active #leftSendForm,
+body.mzu-active #rightSendForm {
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body.mzu-active #leftSendForm .fa-solid,
+body.mzu-active #leftSendForm .fa-regular,
+body.mzu-active #rightSendForm .fa-solid,
+body.mzu-active #rightSendForm .fa-regular {
+    width: 34px !important;
+    height: 34px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+    color: var(--mzu-text-muted) !important;
+    margin: 0 !important;
+}
+
+body.mzu-active #send_but {
+    background: var(--mzu-accent) !important;
+    color: var(--mzu-accent-text) !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 999px !important;
+    opacity: 1 !important;
+    font-size: 14px !important;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+body.mzu-active #send_but:active {
+    transform: scale(0.92);
+}
+
+body.mzu-active #mes_stop {
+    background: var(--mzu-surface-2) !important;
+    color: var(--mzu-text) !important;
+    border-radius: 999px !important;
+}
+
+/* Composer Variants */
+body.mzu-active[data-mzu-composer="docked"] #form_sheld {
+    padding: 0 !important;
+}
+
+body.mzu-active[data-mzu-composer="docked"] #send_form {
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    padding: 6px 10px !important;
+    box-shadow: none !important;
+}
+
+body.mzu-active[data-mzu-composer="compact"] #send_form {
+    border-radius: 14px !important;
+    min-height: 40px !important;
+    padding: 2px 4px !important;
+}
+
+body.mzu-active[data-mzu-composer="compact"] #send_textarea {
+    min-height: 32px !important;
+    padding: 5px 6px !important;
+}
+
+/* Composer Button Toggles */
+body.mzu-active[data-mzu-options="false"] #options_button {
+    display: none !important;
+}
+
+body.mzu-active[data-mzu-wand="false"] #extensionsMenuButton {
+    display: none !important;
+}
+
+body.mzu-active[data-mzu-extra-send="false"] #mes_impersonate,
+body.mzu-active[data-mzu-extra-send="false"] #mes_continue {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Optional Bottom Quick Dock
+   ========================================================================== */
+
+#mzu_bottom_dock_bar {
+    display: none;
+}
+
+body.mzu-active[data-mzu-dock="true"]:not(.mzu-kb-open):not(.mzu-zen) #mzu_bottom_dock_bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(50px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 10px env(safe-area-inset-bottom, 0px);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    background: var(--mzu-topbar-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--mzu-border);
+    z-index: 3001;
+}
+
+.mzu-dock-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--mzu-text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 16px;
+    padding: 5px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.1s ease;
+}
+
+.mzu-dock-btn span {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+}
+
+.mzu-dock-btn:active {
+    transform: scale(0.92);
+    color: var(--mzu-accent);
+}
+
+/* ==========================================================================
+   Corner Zen Toggle Dot
+   ========================================================================== */
+
+#mzu_zen_btn {
+    display: none;
+}
+
+body.mzu-active[data-mzu-zen-fab="true"]:not(.mzu-kb-open) #mzu_zen_btn,
+body.mzu-active.mzu-zen #mzu_zen_btn {
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1px solid var(--mzu-border);
+    background: var(--mzu-surface);
+    color: var(--mzu-text-muted);
+    opacity: 0.38;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    z-index: 4200;
+    cursor: pointer;
+    box-shadow: var(--mzu-shadow);
+    transition: opacity 0.2s ease, transform 0.12s ease;
+}
+
+body.mzu-active.mzu-zen #mzu_zen_btn {
+    opacity: 0.7;
+    color: var(--mzu-accent);
+}
+
+/* ==========================================================================
+   In-Chat Quick Theme & Layout Sheet
+   ========================================================================== */
+
+#mzu_quick_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 9500;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+#mzu_quick_overlay.is-open {
+    display: flex;
+}
+
+.mzu-quick-sheet {
+    width: 100%;
+    max-width: 480px;
+    max-height: 78vh;
+    overflow-y: auto;
+    padding: 14px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+    background: var(--mzu-surface, #18181b);
+    color: var(--mzu-text, #f4f4f5);
+    border: 1px solid var(--mzu-border, rgba(255, 255, 255, 0.1));
+    border-bottom: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.mzu-quick-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mzu-quick-head strong {
+    font-size: 0.98rem;
+}
+
+.mzu-quick-close {
+    appearance: none;
+    border: 1px solid var(--mzu-border, rgba(128, 128, 128, 0.2));
+    background: transparent;
+    color: inherit;
+    border-radius: 999px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.mzu-quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.mzu-chip {
+    appearance: none;
+    border: 1px solid var(--mzu-border, rgba(128, 128, 128, 0.25));
+    background: transparent;
+    color: inherit;
+    font-size: 0.82rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.mzu-chip.is-active {
+    background: var(--mzu-accent, #60a5fa);
+    color: var(--mzu-accent-text, #0b1220);
+    border-color: var(--mzu-accent, #60a5fa);
+    font-weight: 600;
+}
+
+/* Native Popups Polish */
+body.mzu-active #options,
+body.mzu-active #extensionsMenu {
+    background: var(--mzu-surface) !important;
+    border: 1px solid var(--mzu-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4) !important;
+    color: var(--mzu-text) !important;
+}
+
+body.mzu-active dialog.popup {
+    border-radius: 18px !important;
+    background: var(--mzu-surface) !important;
+    border: 1px solid var(--mzu-border) !important;
+    color: var(--mzu-text) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.mzu-active *,
+    body.mzu-active *::before,
+    body.mzu-active *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
