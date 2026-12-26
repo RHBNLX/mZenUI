@@ -483,7 +483,7 @@ body.mzu-active[data-mzu-bg="wallpaper"] #form_sheld {
    ========================================================================== */
 
 body.mzu-active {
-    overflow: hidden;
+    overscroll-behavior: none;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -501,6 +501,7 @@ body.mzu-active #sheld {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    overflow: hidden;
     padding-top: calc(var(--mzu-topbar-h) + env(safe-area-inset-top, 0px)) !important;
     padding-bottom: calc(var(--mzu-dock-h) + env(safe-area-inset-bottom, 0px)) !important;
 }
@@ -515,8 +516,9 @@ body.mzu-active.mzu-zen #sheld {
 }
 
 /* ==========================================================================
-   Top Bar (Never apply transform/backdrop-filter on #top-settings-holder so
-   position:fixed drawers are never trapped inside a 44px containing block!)
+   Top Bar (Frosted blur lives on #top-bar::before — never on #top-bar,
+   #top-settings-holder, or .drawer — so position:fixed dropdown sheets can
+   NEVER be trapped inside a 44px containing block or dimmed by autohide!)
    ========================================================================== */
 
 body.mzu-active #top-bar {
@@ -525,13 +527,42 @@ body.mzu-active #top-bar {
     left: 0 !important;
     right: 0 !important;
     height: calc(var(--mzu-topbar-h) + env(safe-area-inset-top, 0px)) !important;
-    background: var(--mzu-topbar-bg) !important;
-    backdrop-filter: blur(16px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-    border-bottom: 1px solid var(--mzu-border) !important;
+    background: transparent !important;
+    border: none !important;
     box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    isolation: auto !important;
     z-index: 2999 !important;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+body.mzu-active #top-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--mzu-topbar-bg);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid var(--mzu-border);
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.2s ease;
+}
+
+body.mzu-active.mzu-drawer-open #top-bar,
+body.mzu-active #top-bar:has(.drawer-content.openDrawer) {
+    z-index: 3600 !important;
 }
 
 body.mzu-active #top-settings-holder {
@@ -553,8 +584,23 @@ body.mzu-active #top-settings-holder {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     transform: none !important;
+    translate: none !important;
+    scale: none !important;
     filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    isolation: auto !important;
     z-index: 3000 !important;
+}
+
+body.mzu-active #top-settings-holder.mzu-has-open-drawer,
+body.mzu-active #top-settings-holder:has(.drawer-content.openDrawer) {
+    z-index: 3600 !important;
 }
 
 body.mzu-active #top-settings-holder > .drawer {
@@ -563,6 +609,19 @@ body.mzu-active #top-settings-holder > .drawer {
     display: flex;
     align-items: center;
     justify-content: center;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
+    perspective: none !important;
+    contain: none !important;
+    will-change: auto !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
 }
 
 body.mzu-active #top-settings-holder .drawer-toggle {
@@ -596,9 +655,12 @@ body.mzu-active[data-mzu-topbar="pill"] #top-bar {
     left: 10px !important;
     right: 10px !important;
     height: 42px !important;
-    border-radius: 999px !important;
-    border: 1px solid var(--mzu-border) !important;
-    box-shadow: var(--mzu-shadow) !important;
+}
+
+body.mzu-active[data-mzu-topbar="pill"] #top-bar::before {
+    border-radius: 999px;
+    border: 1px solid var(--mzu-border);
+    box-shadow: var(--mzu-shadow);
 }
 
 body.mzu-active[data-mzu-topbar="pill"] #top-settings-holder {
@@ -610,22 +672,30 @@ body.mzu-active[data-mzu-topbar="pill"] #top-settings-holder {
     padding: 0 4px !important;
 }
 
-/* Auto-Dim Top Bar */
-body.mzu-active[data-mzu-topbar="autohide"] #top-bar,
+/* Auto-Dim Top Bar (only dim backdrop pseudo-element & icons, never drawers) */
+body.mzu-active[data-mzu-topbar="autohide"] #top-bar::before,
 body.mzu-active[data-mzu-topbar="autohide"] #top-settings-holder > .drawer > .drawer-toggle {
     opacity: 0.18;
     transition: opacity 0.2s ease;
 }
 
+body.mzu-active[data-mzu-topbar="autohide"].mzu-drawer-open #top-bar::before,
 body.mzu-active[data-mzu-topbar="autohide"] #top-settings-holder:focus-within > .drawer > .drawer-toggle,
 body.mzu-active[data-mzu-topbar="autohide"] #top-settings-holder:active > .drawer > .drawer-toggle,
+body.mzu-active[data-mzu-topbar="autohide"] #top-settings-holder.mzu-has-open-drawer > .drawer > .drawer-toggle,
 body.mzu-active[data-mzu-topbar="autohide"] #top-settings-holder:has(.drawer-content.openDrawer) > .drawer > .drawer-toggle {
     opacity: 1;
 }
 
-/* Hidden Top Bar & Zen Mode (Keep #top-settings-holder alive for drawers!) */
+/* Hidden Top Bar & Zen Mode (Keep #top-bar & #top-settings-holder alive for drawers!) */
 body.mzu-active[data-mzu-topbar="hidden"] #top-bar,
 body.mzu-active.mzu-zen #top-bar {
+    pointer-events: none !important;
+    height: 0 !important;
+}
+
+body.mzu-active[data-mzu-topbar="hidden"] #top-bar::before,
+body.mzu-active.mzu-zen #top-bar::before {
     display: none !important;
 }
 
@@ -641,8 +711,8 @@ body.mzu-active.mzu-zen #top-settings-holder > .drawer > .drawer-toggle {
     display: none !important;
 }
 
-body.mzu-active[data-mzu-topbar="hidden"] #top-settings-holder .drawer-content.openDrawer,
-body.mzu-active.mzu-zen #top-settings-holder .drawer-content.openDrawer {
+body.mzu-active[data-mzu-topbar="hidden"] #top-settings-holder > .drawer > .drawer-content.openDrawer,
+body.mzu-active.mzu-zen #top-settings-holder > .drawer > .drawer-content.openDrawer {
     pointer-events: auto !important;
 }
 
@@ -650,41 +720,87 @@ body.mzu-active.mzu-zen #top-settings-holder .drawer-content.openDrawer {
    Full-Screen Mobile Drawer Sheets
    ========================================================================== */
 
-body.mzu-active[data-mzu-sheets="true"] .drawer-content.openDrawer,
+body.mzu-active[data-mzu-sheets="true"] #top-settings-holder > .drawer > .drawer-content:not(.openDrawer),
+body.mzu-active[data-mzu-sheets="true"] #right-nav-panel:not(.openDrawer),
+body.mzu-active[data-mzu-sheets="true"] #left-nav-panel:not(.openDrawer) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+body.mzu-active[data-mzu-sheets="true"] #top-settings-holder > .drawer > .drawer-content.openDrawer,
 body.mzu-active[data-mzu-sheets="true"] #right-nav-panel.openDrawer,
 body.mzu-active[data-mzu-sheets="true"] #left-nav-panel.openDrawer {
     position: fixed !important;
     top: calc(var(--mzu-topbar-h) + env(safe-area-inset-top, 0px)) !important;
     left: 0 !important;
     right: 0 !important;
-    bottom: 0 !important;
+    bottom: auto !important;
     width: 100% !important;
     max-width: 100% !important;
-    height: auto !important;
+    height: calc(var(--mzu-vh, 100dvh) - var(--mzu-topbar-h) - env(safe-area-inset-top, 0px)) !important;
+    min-height: 0 !important;
     max-height: calc(var(--mzu-vh, 100dvh) - var(--mzu-topbar-h) - env(safe-area-inset-top, 0px)) !important;
     margin: 0 !important;
-    padding: 14px 14px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 14px 14px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box !important;
     border-radius: 20px 20px 0 0 !important;
     border: 1px solid var(--mzu-border) !important;
     border-bottom: none !important;
     background: var(--mzu-surface) !important;
     color: var(--mzu-text) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    overflow-x: hidden !important;
     overflow-y: auto !important;
+    overscroll-behavior: contain !important;
     -webkit-overflow-scrolling: touch !important;
     box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35) !important;
-    z-index: 3500 !important;
+    z-index: 3600 !important;
 }
 
-body.mzu-active[data-mzu-sheets="true"][data-mzu-topbar="hidden"] .drawer-content.openDrawer,
-body.mzu-active[data-mzu-sheets="true"].mzu-zen .drawer-content.openDrawer {
+body.mzu-active[data-mzu-sheets="true"][data-mzu-topbar="pill"] #top-settings-holder > .drawer > .drawer-content.openDrawer,
+body.mzu-active[data-mzu-sheets="true"][data-mzu-topbar="pill"] #right-nav-panel.openDrawer,
+body.mzu-active[data-mzu-sheets="true"][data-mzu-topbar="pill"] #left-nav-panel.openDrawer {
+    top: calc(56px + env(safe-area-inset-top, 0px)) !important;
+    height: calc(var(--mzu-vh, 100dvh) - 56px - env(safe-area-inset-top, 0px)) !important;
+    max-height: calc(var(--mzu-vh, 100dvh) - 56px - env(safe-area-inset-top, 0px)) !important;
+}
+
+body.mzu-active[data-mzu-sheets="true"][data-mzu-topbar="hidden"] #top-settings-holder > .drawer > .drawer-content.openDrawer,
+body.mzu-active[data-mzu-sheets="true"][data-mzu-topbar="hidden"] #right-nav-panel.openDrawer,
+body.mzu-active[data-mzu-sheets="true"][data-mzu-topbar="hidden"] #left-nav-panel.openDrawer,
+body.mzu-active[data-mzu-sheets="true"].mzu-zen #top-settings-holder > .drawer > .drawer-content.openDrawer,
+body.mzu-active[data-mzu-sheets="true"].mzu-zen #right-nav-panel.openDrawer,
+body.mzu-active[data-mzu-sheets="true"].mzu-zen #left-nav-panel.openDrawer {
     top: env(safe-area-inset-top, 0px) !important;
+    height: calc(var(--mzu-vh, 100dvh) - env(safe-area-inset-top, 0px)) !important;
     max-height: calc(var(--mzu-vh, 100dvh) - env(safe-area-inset-top, 0px)) !important;
     border-radius: 0 !important;
 }
 
-body.mzu-active[data-mzu-sheets="true"] .drawer-content.openDrawer select,
-body.mzu-active[data-mzu-sheets="true"] .drawer-content.openDrawer .text_pole,
-body.mzu-active[data-mzu-sheets="true"] .drawer-content.openDrawer .menu_button {
+body.mzu-active[data-mzu-sheets="true"] #top-settings-holder > .drawer > .drawer-content.openDrawer select,
+body.mzu-active[data-mzu-sheets="true"] #top-settings-holder > .drawer > .drawer-content.openDrawer .text_pole,
+body.mzu-active[data-mzu-sheets="true"] #top-settings-holder > .drawer > .drawer-content.openDrawer .menu_button,
+body.mzu-active[data-mzu-sheets="true"] #right-nav-panel.openDrawer select,
+body.mzu-active[data-mzu-sheets="true"] #right-nav-panel.openDrawer .text_pole,
+body.mzu-active[data-mzu-sheets="true"] #right-nav-panel.openDrawer .menu_button,
+body.mzu-active[data-mzu-sheets="true"] #left-nav-panel.openDrawer select,
+body.mzu-active[data-mzu-sheets="true"] #left-nav-panel.openDrawer .text_pole,
+body.mzu-active[data-mzu-sheets="true"] #left-nav-panel.openDrawer .menu_button {
     border-radius: 10px !important;
     border-color: var(--mzu-border) !important;
 }
